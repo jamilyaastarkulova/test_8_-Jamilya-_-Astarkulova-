@@ -14,6 +14,8 @@
                     </div>
                     <div class="card-body">
                         <h4 class="card-title">{{ product.title }}</h4>
+                        <p class="card-text">Average rating: {{ product.avg_rating }}</p>
+
                         <div>
                             <a href="{% url 'webapp:product_view' product.pk %}" class="btn-solid theme-primary">Подробнее</a>
                             {% if perms.webapp.change_product or product.author == request.user %}

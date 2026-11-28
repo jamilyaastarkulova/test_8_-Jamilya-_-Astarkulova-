@@ -1,7 +1,7 @@
 from urllib.parse import urlencode
 
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
-from django.db.models import Q
+from django.db.models import Avg, Q
 from django.urls import reverse, reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 
@@ -36,6 +36,11 @@ class IndexView(ListView):
         if self.search_value:
             context['query'] = urlencode({'search': self.search_value})
             context['search'] = self.search_value
+
+        for product in context['products']:
+            avg = product.reviews.filter(is_moderated=True).aggregate(avg=Avg('mark'))['avg']
+            product.avg_rating = round(avg, 1) if avg is not None else 0
+
         return context
 
     def get_queryset(self):
@@ -53,7 +58,12 @@ class ProductView(DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['reviews'] = self.object.reviews.order_by('-created_at')
+        if self.request.user.has_perm('webapp.change_review'):
+            context['reviews'] = self.object.reviews.order_by('-created_at')
+        else:
+            context['reviews'] = self.object.reviews.filter(is_moderated=True).order_by('-created_at')
+        avg = self.object.reviews.filter(is_moderated=True).aggregate(avg=Avg('mark'))['avg']
+        context['avg_rating'] = round(avg, 1) if avg is not None else 0
         return context
 
 

@@ -1,5 +1,6 @@
-{% extends 'base.html' %}
 
+{% extends 'base.html' %}
+{% load static %}
 {% block title %}Product{% endblock %}
 
 {% block content %}
@@ -12,10 +13,13 @@
 
     <div class="card">
         <div class="card-body">
-            {% if user_object.profile.avatar %}
-                <img class="avatar" src="{{ user_object.profile.avatar.url }}" width="250" height="250" alt="user picture">
+            {% if product.picture %}
+                <img src="{{ product.picture.url }}" width="250" height="250" alt="{{ product.title }}">
+            {% else %}
+                <img src="{% static 'img/7.jpg' %}" width="250" height="250" alt="No image">
             {% endif %}
             <h3 class="mt-2 mb-0 ">Title: {{ product.title }}</h3>
+            <p class="card-text">Average rating: {{ avg_rating }}</p>
             <p class="card-text fg-1">content: {{ product.content }}</p>
             <small class="fg-2">author: {{ product.author }}</small>
             <div>
@@ -41,8 +45,11 @@
         <div class="col mb-3">
             <div class="card h-100">
                 <div class="card-body">
-                    <p class="card-text">{{ review.text }}</p>
-                    <small class="fg-2">author: {{ review.author }}</small>
+                    <p class="card-text">{{ review.author }}</p>
+
+                    <small class="fg-2">{{ review.author.email }}</small>
+                    <small class="fg-2">{{ review.text }}</small>
+                    <small class="fg-2">{{ review.mark }}</small>
                     <div>
                         {% if perms.webapp.change_review %}
                         <a role="button" href="{% url 'webapp:review_update' review.pk %}"

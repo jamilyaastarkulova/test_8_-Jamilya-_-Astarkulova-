@@ -12,15 +12,18 @@ class ReviewCreateView(LoginRequiredMixin, CreateView):
     model = Review
     form_class = ReviewForm
 
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs['user'] = self.request.user
+        return kwargs
+
     def form_valid(self, form):
-        product = get_object_or_404(Product, pk=self.kwargs.get('pk'))
-        form.instance.product = product
-        form.instance.author = self.request.user
+        if not self.request.user.has_perm('webapp.change_review'):
+            form.instance.is_moderated = False
         return super().form_valid(form)
 
     def get_success_url(self):
         return reverse('webapp:product_view', kwargs={'pk': self.object.product.pk})
-
 
 class ReviewUpdateView(PermissionRequiredMixin, UpdateView):
     template_name = 'review/update.html'
