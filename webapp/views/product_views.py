@@ -13,7 +13,7 @@ class IndexView(ListView):
     template_name = 'product/index.html'
     context_object_name = 'products'
     model = Product
-    ordering = ['-created_at']
+    ordering = ['-id']
     paginate_by = 3
     paginate_orphans = 3
 

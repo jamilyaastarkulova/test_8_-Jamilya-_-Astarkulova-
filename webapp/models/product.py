@@ -1,3 +1,5 @@
+from collections import defaultdict
+
 from django.contrib.auth import get_user_model
 from django.db import models
 from webapp.validators import MinLengthValidator
@@ -5,14 +7,15 @@ from webapp.validators import MinLengthValidator
 
 class Product(models.Model):
     CATEGORY_CHOICES = [
-        ('active', 'Активно'),
-        ('blocked', 'Заблокировано'),
+        ('clothes', 'Одежда'),
+        ('products', 'Продукты'),
+        ('toys', 'Игрушки'),
     ]
-    title = models.CharField(max_length=50, null=True, blank=True, verbose_name="Название")
-    content = models.TextField(max_length=5000, validators=[MinLengthValidator(20)], null=False, blank=False,
+    title = models.CharField(max_length=50, null=False, blank=False, verbose_name="Название")
+    content = models.TextField(max_length=5000, validators=[MinLengthValidator(20)], null=True, blank=True,
                                verbose_name="Описание")
-    picture = models.ImageField(null=False, blank=False, upload_to='product_pics', verbose_name='Картинка')
-    category = models.CharField(choices=CATEGORY_CHOICES,  default='active', null=True, blank=True, verbose_name='Категория')
+    picture = models.ImageField(null=True, blank=True, upload_to='product_pics', verbose_name='Картинка')
+    category = models.CharField(choices=CATEGORY_CHOICES, default='clothes', null=False, blank=False, verbose_name='Категория')
 
 
     #status = models.ForeignKey('webapp.Status', related_name='products', null=True, on_delete=models.CASCADE, verbose_name='Статус')

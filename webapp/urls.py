@@ -1,6 +1,5 @@
 from django.urls import path
-from webapp.views import IndexView, ProductCreateView, ProductView, ProductUpdateView, ProductDeleteView, \
-    ReviewCreateView, ReviewUpdateView, ReviewDeleteView
+from webapp.views import IndexView, ProductCreateView, ProductView, ProductUpdateView, ProductDeleteView, ReviewCreateView, ReviewUpdateView, ReviewDeleteView
 
 app_name = 'webapp'
 

@@ -10,4 +10,4 @@ class ProductAdmin(admin.ModelAdmin):
     # list_filter = ('author',)
     search_fields = ('title', 'content')
     fields = ('id', 'title', 'content', 'category', 'picture')
-    readonly_fields = ('id', 'category', 'picture')
+    readonly_fields = ('id',)

@@ -1,3 +1,3 @@
-from .product_form import ArticleForm
+from .product_form import ProductForm
 from .simple_search_form import SimpleSearchForm
-from .review_form import CommentForm
+from .review_form import ReviewForm
