@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block search %}
+    {% include 'partial/simple_search.html' %}
+{% endblock %}
+
+{% block content %}
+    <h1>Products</h1>
+
+{% include 'partial/product_list.html' %}
+
+{% endblock %}

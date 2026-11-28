@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Product{% endblock %}
+
+{% block content %}
+
+
+
+    <h1>Product</h1>
+
+
+
+    <div class="card">
+        <div class="card-body">
+            {% if user_object.profile.avatar %}
+                <img class="avatar" src="{{ user_object.profile.avatar.url }}" width="250" height="250" alt="user picture">
+            {% endif %}
+            <h3 class="mt-2 mb-0 ">Title: {{ product.title }}</h3>
+            <p class="card-text fg-1">content: {{ product.content }}</p>
+            <small class="fg-2">author: {{ product.author }}</small>
+            <div>
+                {% if perms.webapp.change_product or product.author == request.user  %}
+                <a role="button" href="{% url 'webapp:product_update' product.pk %}"
+                   class="btn-solid theme-success">Обновить</a>
+                {% endif %}
+                {% if perms.webapp.delete_product %}
+                <a role="button"
+                   href="{% url 'webapp:product_delete' product.pk %}"
+                   class="btn-solid theme-danger">Удалить</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <h3 class="my-4">Reviews</h3>
+        <a role="button" href="{% url 'webapp:review_create' product.pk %}" class="btn-solid theme-primary my-3">Add Comment</a>
+
+
+    <div class="row  row-cols-3">
+    {% for review in reviews %}
+        <div class="col mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <p class="card-text">{{ review.text }}</p>
+                    <small class="fg-2">author: {{ review.author }}</small>
+                    <div>
+                        {% if perms.webapp.change_review %}
+                        <a role="button" href="{% url 'webapp:review_update' review.pk %}"
+                           class="btn-solid theme-success">Обновить</a>
+                        {% endif %}
+                        {% if perms.webapp.delete_review %}
+                        <a role="button"
+                           href="{% url 'webapp:review_delete' review.pk %}"
+                           class="btn-solid theme-danger">Удалить</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>No comments yet.</p>
+    {% endfor %}
+    </div>
+{% endblock %}
